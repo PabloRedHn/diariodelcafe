@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Diario del Café - La voz del grano en Honduras y Centroamérica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de colores y fuentes */
+        :root {
+            --color-bg: #FDFBF7;
+            --color-text: #222222;
+            --color-primary: #4A2C2A;
+            --color-secondary: #5A7247;
+            --color-accent: #C19A6B;
+            --font-headings: 'Merriweather', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+        
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            border-bottom: 1px solid #e2e2e2;
+            position: sticky;
+            top: 0;
+            background-color: var(--color-bg);
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .tagline {
+            font-size: 0.8rem;
+            color: var(--color-secondary);
+            margin-top: -5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 15px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        nav li:hover {
+            color: var(--color-accent);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-icon, .user-icon {
+            margin: 0 10px;
+            cursor: pointer;
+        }
+        
+        .subscribe-btn {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 3px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-left: 15px;
+            transition: background-color 0.3s;
+        }
+        
+        .subscribe-btn:hover {
+            background-color: var(--color-accent);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        
+        .main-article {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        .main-article img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .article-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 30px;
+        }
+        
+        .main-title {
+            font-family: var(--font-headings);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .lead-text {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .article-meta {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .secondary-article {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .secondary-article img {
+            width: 100%;
+            height: 60%;
+            object-fit: cover;
+        }
+        
+        .secondary-content {
+            padding: 20px;
+            background-color: white;
+            flex-grow: 1;
+            border: 1px solid #e2e2e2;
+        }
+        
+        .secondary-title {
+            font-family: var(--font-headings);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Flex Boxes Section */
+        .flex-boxes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .flex-box {
+            border: 1px solid #e2e2e2;
+            background-color: white;
+            transition: transform 0.3s;
+        }
+        
+        .flex-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .flex-box img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .flex-box-content {
+            padding: 15px;
+        }
+        
+        .flex-box-title {
+            font-family: var(--font-headings);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .section-label {
+            display: inline-block;
+            background-color: var(--color-secondary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+        
+        /* Section: Territorios de Café */
+        .territorios-section {
+            margin: 50px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 10px;
+        }
+        
+        .section-title {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            color: var(--color-primary);
+        }
+        
+        .territorios-container {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .map-container {
+            flex: 1;
+            background-color: #f5f5f5;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e2e2e2;
+        }
+        
+        .map-placeholder {
+            text-align: center;
+            color: #777;
+        }
+        
+        .map-placeholder h3 {
+            margin-bottom: 10px;
+            font-family: var(--font-headings);
+        }
+        
+        .territorios-articles {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .territorio-article {
+            display: flex;
+            gap: 15px;
+            border: 1px solid #e2e2e2;
+            padding: 15px;
+            background-color: white;
+        }
+        
+        .territorio-article img {
+            width: 120px;
+            height: 100px;
+            object-fit: cover;
+        }
+        
+        .territorio-content h3 {
+            font-family: var(--font-headings);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        /* Opinion Section */
+        .opinion-section {
+            margin: 50px 0;
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-left: 5px solid var(--color-accent);
+        }
+        
+        .opinion-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .opinion-author-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .opinion-title {
+            font-family: var(--font-headings);
+            font-size: 1.5rem;
+            color: var(--color-primary);
+        }
+        
+        .opinion-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* Cultura Section */
+        .cultura-section {
+            margin: 50px 0;
+        }
+        
+        .cultura-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .cultura-card {
+            border: 1px solid #e2e2e2;
+            background-color: white;
+        }
+        
+        .cultura-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .cultura-content {
+            padding: 15px;
+        }
+        
+        .cultura-title {
+            font-family: var(--font-headings);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .newsletter-title {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-text {
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: none;
+            font-family: var(--font-body);
+        }
+        
+        .newsletter-btn {
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: #b08a5d;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #ddd;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-family: var(--font-headings);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background-color: #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--color-accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #999;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .flex-boxes {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .territorios-container {
+                flex-direction: column;
+            }
+            
+            .cultura-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                margin-top: 15px;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .header-right {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-article, .secondary-article {
+                height: 400px;
+            }
+            
+            .flex-boxes {
+                grid-template-columns: 1fr;
+            }
+            
+            .cultura-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input, .newsletter-btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <div class="logo">El Diario del Café</div>
+                <div class="tagline">La voz del grano en Honduras y Centroamérica</div>
+            </div>
+            <nav>
+                <ul>
+                    <li>Origen</li>
+                    <li>Negocio</li>
+                    <li>Cultura</li>
+                    <li>Futuro</li>
+                    <li>Agenda</li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="search-icon">🔍</div>
+                <div class="user-icon">👤</div>
+                <div class="subscribe-btn">Suscríbete</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="container">
+        <section class="hero-section">
+            <article class="main-article">
+                <img src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Caficultor centroamericano">
+                <div class="article-overlay">
+                    <h1 class="main-title">La Sequía que Amenaza el Café de Especialidad en Centroamérica</h1>
+                    <p class="lead-text">Productores enfrentan pérdidas históricas mientras buscan alternativas sostenibles para mantener la calidad de sus cosechas.</p>
+                    <div class="article-meta">Por María González • 15 de octubre, 2023</div>
+                </div>
+            </article>
+            <article class="secondary-article">
+                <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Tostadora de café">
+                <div class="secondary-content">
+                    <h2 class="secondary-title">La Joven Tostadora que está Poniendo a Honduras en el Mapa Mundial del Café</h2>
+                    <p>Ana Martínez revoluciona la industria con técnicas innovadoras que resaltan los sabores únicos de las regiones cafetaleras hondureñas.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Flex Boxes Section -->
+        <section class="flex-boxes">
+            <div class="flex-box">
+                <div class="section-label">Negocio</div>
+                <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Gráfico de precios del café">
+                <div class="flex-box-content">
+                    <h3 class="flex-box-title">Análisis: ¿Por Qué el Precio del Café se Dispara en el Mercado Internacional?</h3>
+                </div>
+            </div>
+            <div class="flex-box">
+                <div class="section-label">Cultura</div>
+                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Barista preparando café">
+                <div class="flex-box-content">
+                    <h3 class="flex-box-title">El Arte del Latte: Entrevista con el Campeón Nacional de Baristas</h3>
+                </div>
+            </div>
+            <div class="flex-box">
+                <div class="section-label">Origen/Género</div>
+                <img src="https://images.unsplash.com/photo-1585152310340-66d5d155e9c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mujer productora de café">
+                <div class="flex-box-content">
+                    <h3 class="flex-box-title">Mujeres en el Grano: La Historia de la Cooperativa Femenina que está Cambiando su Comunidad</h3>
+                </div>
+            </div>
+            <div class="flex-box">
+                <div class="section-label">Multimedia</div>
+                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Finca de café orgánico">
+                <div class="flex-box-content">
+                    <h3 class="flex-box-title">Vídeo: Recorrido Virtual por una Finca 100% Orgánica en Opalaca</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Territorios de Café Section -->
+        <section class="territorios-section">
+            <div class="section-header">
+                <h2 class="section-title">Territorios de Café</h2>
+            </div>
+            <div class="territorios-container">
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <h3>Mapa Interactivo de Centroamérica</h3>
+                        <p>Pasa el cursor sobre las regiones para ver historias destacadas</p>
+                    </div>
+                </div>
+                <div class="territorios-articles">
+                    <div class="territorio-article">
+                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Copán, Honduras">
+                        <div class="territorio-content">
+                            <h3>Copán: El Renacer del Café de Altura</h3>
+                            <p>Productores recuperan técnicas ancestrales para potenciar el perfil de taza único de esta región.</p>
+                        </div>
+                    </div>
+                    <div class="territorio-article">
+                        <img src="https://images.unsplash.com/photo-1517457210348-703079e3c17d?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Antigua, Guatemala">
+                        <div class="territorio-content">
+                            <h3>Antigua: Tradición y Volcanes</h3>
+                            <p>Cómo el suelo volcánico da carácter a uno de los cafés más reconocidos a nivel mundial.</p>
+                        </div>
+                    </div>
+                    <div class="territorio-article">
+                        <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80" alt="Tarrazú, Costa Rica">
+                        <div class="territorio-content">
+                            <h3>Tarrazú: Innovación en el Procesamiento</h3>
+                            <p>Nuevos métodos de fermentación están revolucionando el perfil de los cafés costarricenses.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Opinion Section -->
+        <section class="opinion-section">
+            <div class="opinion-header">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Carlos Mendoza" class="opinion-author-img">
+                <div>
+                    <h2 class="opinion-title">¿Estamos Matando la Sostenibilidad con la Sobre-explotación del Café de Especialidad?</h2>
+                    <div class="article-meta">Por Carlos Mendoza • Analista de Mercados</div>
+                </div>
+            </div>
+            <div class="opinion-content">
+                <p>La creciente demanda de cafés de especialidad ha llevado a una presión sin precedentes sobre los productores centroamericanos. Mientras celebramos la diversidad de perfiles de taza y orígenes únicos, debemos preguntarnos: ¿a qué costo? La intensificación de cultivos, el agotamiento de suelos y la presión por producir volúmenes cada vez mayores podrían estar socavando los mismos principios de sostenibilidad que el movimiento del café de especialidad promueve...</p>
+            </div>
+        </section>
+
+        <!-- Cultura Section -->
+        <section class="cultura-section">
+            <div class="section-header">
+                <h2 class="section-title">Cultura y Comunidad</h2>
+            </div>
+            <div class="cultura-grid">
+                <div class="cultura-card">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Cabras y café">
+                    <div class="cultura-content">
+                        <h3 class="cultura-title">Curiosidad: ¿Sabías que el café fue descubierto por cabras?</h3>
+                        <p>La leyenda etíope cuenta cómo un pastor notó el efecto energizante que las bayas rojas tenían sobre su rebaño.</p>
+                    </div>
+                </div>
+                <div class="cultura-card">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Cold brew">
+                    <div class="cultura-content">
+                        <h3 class="cultura-title">Receta: Cómo Preparar el Cold Brew Perfecto en Casa</h3>
+                        <p>Una guía paso a paso para crear una bebida refrescante y menos ácida que resalta los sabores del café.</p>
+                    </div>
+                </div>
+                <div class="cultura-card">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Fogata y café">
+                    <div class="cultura-content">
+                        <h3 class="cultura-title">Historia: La Leyenda del Fuego Sagrado y los Primeros Cafetales de Honduras</h3>
+                        <p>Una tradición oral que conecta el origen del café hondureño con rituales ancestrales de pueblos originarios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <h2 class="newsletter-title">Suscríbete a Nuestro Newsletter</h2>
+            <p class="newsletter-text">Recibe un resumen semanal con las historias más importantes del café centroamericano directamente en tu correo.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Tu correo electrónico">
+                <button type="submit" class="newsletter-btn">Suscribirme Gratis</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h3>Sobre Nosotros</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Misión y Visión</a></li>
+                    <li><a href="#">Nuestro Equipo</a></li>
+                    <li><a href="#">Trabaja con Nosotros</a></li>
+                    <li><a href="#">Publicidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Secciones</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Origen</a></li>
+                    <li><a href="#">Negocio</a></li>
+                    <li><a href="#">Cultura</a></li>
+                    <li><a href="#">Futuro</a></li>
+                    <li><a href="#">Agenda</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contacto</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Escríbenos</a></li>
+                    <li><a href="#">Publicidad</a></li>
+                    <li><a href="#">Suscripciones</a></li>
+                    <li><a href="#">Aviso Legal</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Síguenos</h3>
+                <p>Mantente conectado con la comunidad cafetalera centroamericana.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">in</a>
+                    <a href="#" class="social-icon">ig</a>
+                    <a href="#" class="social-icon">yt</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright container">
+            <p>&copy; 2023 El Diario del Café. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
